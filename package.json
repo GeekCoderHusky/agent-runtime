@@ -1,0 +1,40 @@
+{
+  "name": "production-agent-runtime",
+  "version": "1.0.0",
+  "description": "Production-grade TypeScript Agent Runtime and Agent Loop with checkpointing, HITL approvals, budgeting, loop detection and safe tool execution.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "main": "./dist/agent-runtime/index.js",
+  "types": "./dist/agent-runtime/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/agent-runtime/index.d.ts",
+      "import": "./dist/agent-runtime/index.js",
+      "default": "./dist/agent-runtime/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "node scripts/clean-dist.mjs && tsc -p tsconfig.json",
+    "test": "npm run build && node --test dist/agent-runtime/runtime.test.js",
+    "demo": "npm run build && node dist/agent-runtime/demo.js",
+    "pack:check": "npm run build && node scripts/verify-package.mjs",
+    "release:verify": "npm run typecheck && npm run build && node --test dist/agent-runtime/runtime.test.js && node dist/agent-runtime/demo.js && node scripts/verify-package.mjs",
+    "prepack": "npm run build"
+  },
+  "dependencies": {
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^5.8.0"
+  }
+}
